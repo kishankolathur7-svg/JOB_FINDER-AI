@@ -1,0 +1,27 @@
+:root {
+    --accent: #244ab0;
+    --accent-deep: #1a3684;
+    --tint: #e5edff;
+    --hero-start: #101d3c;
+    --hero-end: #244ab0;
+}
+
+.checker-layout .match-result {
+    grid-column: 1 / -1;
+    border-color: #aec2f2;
+    border-left: 5px solid var(--accent);
+    background: linear-gradient(110deg, #eaf1ff, #fff 82%);
+}
+
+#match-score {
+    margin: 10px 0 4px;
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--accent-deep);
+}
+
+#match-tips {
+    max-width: 72ch;
+    margin-bottom: 0;
+}

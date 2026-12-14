@@ -1,0 +1,8 @@
+.jobs-layout .job-results {
+    background: #fffbeb;
+    border: 2px dashed #d4a750;
+}
+
+.jobs-layout .job-results p {
+    color: #69491d;
+}

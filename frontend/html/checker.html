@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Checker | Resume Match</title>
+    <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/checker.css">
+    <script src="checker.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Resume Checker</h1>
+        <p>Compare your resume with one job description at a time.</p>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="checker.html" aria-current="page">Check fit</a>
+            <a href="editor.html">Edit resume</a>
+            <a href="jobs.html">Find jobs</a>
+        </nav>
+    </header>
+
+    <main class="checker-layout">
+        <section>
+            <h2>Your resume</h2>
+            <label for="resume-file">Upload comes later. Paste text for this step.</label>
+            <input id="resume-file" type="file" accept=".pdf,.docx,.txt" disabled>
+
+            <label for="resume-text">Paste your resume text</label>
+            <textarea id="resume-text" rows="8"></textarea>
+        </section>
+
+        <section>
+            <h2>Target job</h2>
+            <label for="job-description">Paste the job description</label>
+            <textarea id="job-description" rows="8"></textarea>
+            <button id="check-match" type="button">Check match</button>
+        </section>
+
+        <section class="match-result" aria-live="polite">
+            <h2>Match score and tips</h2>
+            <p>This score measures overlap with our skill list, not an employer’s ATS score.</p>
+            <p id="match-score">No score yet.</p>
+            <p id="match-tips">Improvement tips will appear here.</p>
+        </section>
+    </main>
+</body>
+</html>

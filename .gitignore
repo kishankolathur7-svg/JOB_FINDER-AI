@@ -1,0 +1,12 @@
+/JOB_FINDER-AI/
+__pycache__/
+*.py[cod]
+.venv*/
+.env
+.env.*
+!.env.example
+*.bak
+*.pdf
+*.docx
+private-resumes/
+models/

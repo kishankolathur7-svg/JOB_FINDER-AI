@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job Finder | Resume Match</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/jobs.css">
+    <script src="../js/jobs.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Job Finder</h1>
+        <p>Compare pasted job descriptions with the skills in your resume.</p>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="checker.html">Check fit</a>
+            <a href="editor.html">Edit resume</a>
+            <a href="jobs.html" aria-current="page">Find jobs</a>
+        </nav>
+    </header>
+
+    <main class="jobs-layout">
+        <section aria-labelledby="job-input-heading">
+            <h2 id="job-input-heading">Compare your options</h2>
+            <form id="jobs-form">
+                <label for="jobs-resume">Resume text</label>
+                <textarea id="jobs-resume" rows="6" required
+                          placeholder="Paste your resume or a list of skills"></textarea>
+
+                <h3>Job listings</h3>
+                <div id="job-listings">
+                    <fieldset class="job-input">
+                        <legend>Job 1</legend>
+                        <label>
+                            Job title
+                            <input data-job-title type="text" required
+                                   placeholder="Backend Intern">
+                        </label>
+                        <label>
+                            Job description
+                            <textarea data-job-description rows="4" required
+                                      placeholder="Required skills: Python, SQL, Flask"></textarea>
+                        </label>
+                    </fieldset>
+                </div>
+
+                <button id="add-job" type="button" disabled>Add another job</button>
+                <button id="rank-jobs" type="submit" disabled>Rank jobs</button>
+                <p id="jobs-status" role="status"></p>
+            </form>
+        </section>
+
+        <section class="job-results" aria-labelledby="job-results-heading">
+            <h2 id="job-results-heading">Job matches</h2>
+            <p>Scores compare recognized skills only. They do not measure every requirement.</p>
+            <p id="jobs-empty">No jobs ranked yet.</p>
+            <ol id="jobs-results" aria-label="Ranked jobs"></ol>
+        </section>
+    </main>
+</body>
+</html>

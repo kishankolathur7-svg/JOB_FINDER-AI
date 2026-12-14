@@ -1,0 +1,155 @@
+:root {
+    color-scheme: light;
+    --ink: #182638;
+    --muted: #4d6276;
+    --line: #d6e1eb;
+    --accent: #244ab0;
+    --accent-deep: #1a3684;
+    --tint: #eaf0ff;
+    --hero-start: #101c37;
+    --hero-end: #254d93;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(155deg, var(--tint), #f5f7fb 420px);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, sans-serif;
+}
+
+header, main {
+    width: min(1080px, calc(100% - 32px));
+    margin-inline: auto;
+}
+
+header {
+    margin-block: 24px 22px;
+    padding: clamp(24px, 5vw, 52px);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 85% 10%, #ffffff24, transparent 40%),
+        linear-gradient(120deg, var(--hero-start), var(--hero-end));
+    box-shadow: 0 12px 30px #14274329;
+    color: white;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+}
+
+header p {
+    max-width: 58ch;
+    margin: 12px 0 22px;
+    color: #edf4ff;
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 9px; }
+
+nav a {
+    padding: 7px 14px;
+    border: 1px solid #ffffff70;
+    border-radius: 999px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    border-color: white;
+    background: white;
+    color: var(--hero-start);
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+}
+
+section {
+    min-width: 0;
+    padding: clamp(18px, 3vw, 26px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 5px 16px #25344c0a;
+    overflow-wrap: anywhere;
+}
+
+/* The homepage uses a plain <main>. Tool pages have layout classes. */
+main:not([class]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+main:not([class]) > section { border-top: 4px solid #4c74de; }
+main:not([class]) > section:nth-child(2) { border-top-color: #238474; }
+main:not([class]) > section:nth-child(3) { border-top-color: #a26818; }
+
+h2 { margin: 0 0 10px; font-size: 1.3rem; line-height: 1.25; }
+h3 { margin: 14px 0 6px; }
+section p { margin: 8px 0 14px; color: var(--muted); }
+
+label { display: inline-block; font-weight: 650; }
+
+input, textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 6px 0 14px;
+    padding: 10px 12px;
+    border: 1px solid #9aadc3;
+    border-radius: 10px;
+    background: #fafcff;
+    color: inherit;
+    font: inherit;
+}
+
+textarea { min-height: 120px; resize: vertical; }
+
+input::file-selector-button {
+    margin-right: 8px;
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--tint);
+    color: var(--accent-deep);
+    font: inherit;
+}
+
+button, main section > a {
+    display: inline-block;
+    padding: 9px 15px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:not(:disabled):hover,
+main section > a:hover { background: var(--accent-deep); }
+
+button:disabled {
+    background: #e4eaf2;
+    color: #475569;
+    cursor: not-allowed;
+}
+
+:focus-visible { outline: 3px solid #2b64dc; outline-offset: 3px; }
+header :focus-visible { outline-color: #c4d7ff; }
+
+@media (max-width: 700px) {
+    header { margin-top: 14px; }
+    main, main:not([class]) { grid-template-columns: 1fr; gap: 12px; }
+}

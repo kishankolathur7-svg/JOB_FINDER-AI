@@ -1,0 +1,23 @@
+:root {
+    --accent: #176e60;
+    --accent-deep: #0c5147;
+    --tint: #dff5ef;
+    --hero-start: #112f30;
+    --hero-end: #146f60;
+}
+
+.editor-layout #draft {
+    min-height: 325px;
+    font-family: ui-monospace, Consolas, monospace;
+    line-height: 1.6;
+}
+
+.editor-layout .rewrite-panel {
+    border-color: #b7e2d7;
+    background: linear-gradient(145deg, #edf9f4, #fff);
+}
+
+.editor-layout #rewrite {
+    background: #f3faf7;
+    border-color: #94bcaf;
+}

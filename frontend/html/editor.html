@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Editor | Resume Match</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/editor.css">
+    <script src="../js/editor.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Resume Editor</h1>
+        <p>Edit your resume and download it as a Word document.</p>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="checker.html">Check fit</a>
+            <a href="editor.html" aria-current="page">Edit resume</a>
+            <a href="jobs.html">Find jobs</a>
+        </nav>
+    </header>
+
+    <main class="editor-layout">
+        <section>
+            <h2>Your draft</h2>
+            <label for="draft">Paste and edit your resume</label>
+            <textarea id="draft" rows="14" aria-describedby="rewrite-help"></textarea>
+            <button id="download-resume" type="button">Download resume</button>
+            <p id="export-status" role="status"></p>
+        </section>
+
+        <section class="rewrite-panel" aria-labelledby="rewrite-title">
+            <h2 id="rewrite-title">Rewrite preview</h2>
+            <p id="rewrite-help">
+                Highlight one bullet in your draft, then click Rewrite with AI.
+                Your draft stays unchanged until you apply the suggestion.
+            </p>
+            <button id="rewrite-bullet" type="button">Rewrite with AI</button>
+            <p id="rewrite-status" role="status"></p>
+
+            <label for="rewrite">Suggested wording</label>
+            <textarea id="rewrite" rows="8" readonly
+                      placeholder="Your suggested rewrite will appear here."></textarea>
+            <button id="apply-rewrite" type="button" disabled>Apply suggestion</button>
+        </section>
+    </main>
+</body>
+</html>
