@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f8f5">
+<title>{{ {'register':'Create account','login':'Sign in','dashboard':'Application dashboard'}[page] }} | Job Finder AI</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endmacro %}
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="container site-nav">
+  <a class="brand" href="/html/index.html"><span class="brand-mark" aria-hidden="true">↗</span><span>Job Finder <b>AI</b></span></a>
+  <nav aria-label="Main navigation">
+    <a href="/html/checker.html">Check fit</a>
+    <a href="/html/editor.html">Edit résumé</a>
+    <a href="/html/jobs.html">Find jobs</a>
+    <a href="/dashboard"{% if page == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
+  </nav>
+  {% if user %}
+  <form method="post" action="/logout" class="portal-account">
+    {{ csrf() }}<button class="btn secondary" type="submit">Sign out</button>
+  </form>
+  {% endif %}
+</div></header>
+<main id="main" class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<p class="portal-notice{% if category == 'error' %} portal-error{% endif %}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+{% endfor %}
+{% endwith %}
+{% if page in ('login', 'register') %}
+<section class="panel portal-auth" aria-labelledby="auth-title">
+  <p class="eyebrow">YOUR APPLICATION WORKSPACE</p>
+  <h1 id="auth-title">{{ 'Create an account' if page == 'register' else 'Welcome back' }}</h1>
+  <p class="muted">Keep your applications, notes and progress in one place on this Job Finder AI installation.</p>
+  <form method="post" action="{{ '/register' if page == 'register' else '/login' }}">
+    {{ csrf() }}<input type="hidden" name="next" value="{{ next_path or '' }}">
+    {% if page == 'register' %}
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="name" maxlength="80" value="{{ request.form.get('name', '') }}" required>
+    {% endif %}
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" value="{{ request.form.get('email', '') }}" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" maxlength="128" autocomplete="{{ 'new-password' if page == 'register' else 'current-password' }}" {% if page == 'register' %}aria-describedby="password-help" minlength="12"{% endif %} required>
+    {% if page == 'register' %}<p id="password-help" class="small muted">Use at least 12 characters and a password you don’t use elsewhere.</p>{% endif %}
+    <div class="actions"><button class="btn primary" type="submit">{{ 'Create account' if page == 'register' else 'Sign in' }}</button></div>
+  </form>
+  <p class="portal-switch">{% if page == 'register' %}Already registered? <a href="/login{% if next_path %}?next={{ next_path|urlencode }}{% endif %}">Sign in</a>{% else %}New here? <a href="/register{% if next_path %}?next={{ next_path|urlencode }}{% endif %}">Create an account</a>{% endif %}</p>
+</section>
+{% else %}
+<section class="page-head">
+  <p class="eyebrow">APPLICATION DASHBOARD</p><h1>Track your <em>next move.</em></h1>
+  <p>Welcome, {{ user.name }}. Save promising roles and update each application as it moves forward.</p>
+</section>
+<section aria-label="Application status counts" class="portal-counts">
+{% for status in statuses %}
+  <a class="portal-count" href="/dashboard?status={{ status|urlencode }}"{% if selected_status == status %} aria-current="true"{% endif %}><span>{{ status }}</span><strong>{{ counts.get(status, 0) }}</strong></a>
+{% endfor %}
+</section>
+<div class="portal-layout">
+<section id="add-job" class="panel" aria-labelledby="new-title">
+  <p class="panel-kicker">TRACK A ROLE</p><h2 id="new-title">Add application</h2>
+  <p class="small muted">Adding a role only saves it here. Mark it Applied after you submit it yourself.</p>
+  <form method="post" action="/applications">
+    {{ csrf() }}
+    <label for="title">Job title</label><input id="title" name="title" type="text" value="{{ prefill.get('title', '') }}" maxlength="160" required>
+    <label for="company">Company</label><input id="company" name="company" type="text" value="{{ prefill.get('company', '') }}" maxlength="120">
+    <label for="url">Listing URL (optional)</label><input id="url" name="url" type="url" inputmode="url" value="{{ prefill.get('url', '') }}" maxlength="2048" placeholder="https://…">
+    <label for="new-status">Status</label><select id="new-status" name="status">{% for status in statuses %}<option>{{ status }}</option>{% endfor %}</select>
+    <label for="notes">Notes (optional)</label><textarea id="notes" name="notes" rows="3" maxlength="2000" placeholder="Deadline, contact, or next step…"></textarea>
+    <div class="actions"><button class="btn primary" type="submit">Save application</button></div>
+  </form>
+</section>
+<section class="panel" aria-labelledby="applications-title">
+  <p class="panel-kicker">YOUR PIPELINE</p><h2 id="applications-title">Applications</h2>
+  <form method="get" action="/dashboard" class="portal-filters">
+    <div><label for="query">Search your roles</label><input id="query" name="q" type="text" value="{{ query or '' }}" maxlength="120" placeholder="Job title or company"></div>
+    <div><label for="status-filter">Filter by status</label><select id="status-filter" name="status"><option value="">All statuses</option>{% for status in statuses %}<option{% if selected_status == status %} selected{% endif %}>{{ status }}</option>{% endfor %}</select></div>
+    <button type="submit" class="btn secondary">Filter</button>
+    {% if query or selected_status %}<a class="btn quiet" href="/dashboard">Clear filters</a>{% endif %}
+  </form>
+  {% for item in applications %}
+  <article class="portal-job" id="application-{{ item.id }}">
+    <div class="portal-job-head"><div><h3>{{ item.title }}</h3>{% if item.company %}<p class="muted">{{ item.company }}</p>{% endif %}</div><span class="chip">{{ item.status }}</span></div>
+    {% if item.notes %}<p class="portal-note">{{ item.notes }}</p>{% endif %}
+    {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Open listing ↗</a>{% endif %}
+    <p class="small muted">Updated {{ item.updated_at }}</p>
+    <form method="post" action="/applications/{{ item.id }}/status" class="portal-update">
+      {{ csrf() }}
+      <div><label for="status-{{ item.id }}">Update status</label><select id="status-{{ item.id }}" name="status">{% for status in statuses %}<option{% if item.status == status %} selected{% endif %}>{{ status }}</option>{% endfor %}</select></div>
+      <div><label for="note-{{ item.id }}">Update note (optional)</label><input id="note-{{ item.id }}" name="note" type="text" maxlength="1000"></div>
+      <button type="submit" class="btn secondary">Save update</button>
+    </form>
+    {% if item.history %}
+    <details class="portal-history"><summary>Status history</summary><ol>
+    {% for event in item.history %}
+      <li><strong>{{ event.status }}</strong> <span class="small muted">{{ event.created_at }}</span>{% if event.note %}<p>{{ event.note }}</p>{% endif %}</li>
+    {% endfor %}
+    </ol></details>
+    {% endif %}
+  </article>
+  {% else %}
+  <p class="portal-empty muted">{{ 'No applications match these filters.' if query or selected_status else 'No applications yet. Add a role to start tracking.' }}</p>
+  {% endfor %}
+</section>
+</div>
+{% endif %}
+</main>
+<footer class="site-footer"><div class="container footer-inner"><span>Job Finder AI</span><span>Opening a listing never submits an application.</span></div></footer>
+</body>
+</html>

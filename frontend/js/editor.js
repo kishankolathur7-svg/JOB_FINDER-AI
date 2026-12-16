@@ -7,7 +7,21 @@ const rewriteOutput = document.querySelector("#rewrite");
 const rewriteStatus = document.querySelector("#rewrite-status");
 const applyButton = document.querySelector("#apply-rewrite");
 
+const undoButton = document.querySelector("#undo-rewrite");
+const JF = window.JobFinder;
 let pendingRewrite = null;
+let previousVersion = null;
+
+function resetUndo() {
+    previousVersion = null;
+    undoButton.disabled = true;
+}
+
+const handoff = JF.take("editor");
+if (typeof handoff.resume === "string") {
+    draftInput.value = handoff.resume;
+    statusOutput.textContent = "Draft opened from the résumé checker.";
+}
 
 async function downloadResume() {
     const resume = draftInput.value.trim();
@@ -123,6 +137,8 @@ function applyRewrite() {
     }
 
     draftInput.setRangeText(suggestion, start, end, "select");
+    previousVersion = { before: originalDraft, after: draftInput.value, start, end };
+    undoButton.disabled = false;
     clearRewrite();
     rewriteStatus.textContent = "Suggestion applied to the selected bullet.";
     draftInput.focus();
@@ -132,7 +148,27 @@ downloadButton.addEventListener("click", downloadResume);
 rewriteButton.addEventListener("click", requestRewrite);
 applyButton.addEventListener("click", applyRewrite);
 
+undoButton.addEventListener("click", () => {
+    if (!previousVersion || draftInput.value !== previousVersion.after) return;
+    const { before, start, end } = previousVersion;
+    draftInput.value = before;
+    draftInput.setSelectionRange(start, end);
+    resetUndo();
+    clearRewrite();
+    rewriteStatus.textContent = "Last rewrite undone.";
+    draftInput.focus();
+});
+
+document.querySelector("#editor-sample").addEventListener("click", () => {
+    if (draftInput.value && !window.confirm("Replace this draft with the example résumé?")) return;
+    draftInput.value = JF.sampleResume;
+    clearRewrite();
+    resetUndo();
+    rewriteStatus.textContent = "Example loaded. Highlight a bullet to rewrite it.";
+});
+
 draftInput.addEventListener("input", () => {
+    resetUndo();
     if (pendingRewrite) {
         clearRewrite();
         rewriteStatus.textContent = "Your draft changed. Highlight a bullet and try again.";

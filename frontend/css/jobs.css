@@ -1,8 +1,17 @@
-.jobs-layout .job-results {
-    background: #fffbeb;
-    border: 2px dashed #d4a750;
-}
-
-.jobs-layout .job-results p {
-    color: #69491d;
-}
+.jobs-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.1rem; align-items: start; }
+.source-panel, .manual-panel { margin-top: .85rem; }
+.source-panel .small { margin: .7rem 0 0; }
+.manual-panel summary { color: var(--strong); font-weight: 750; cursor: pointer; }
+.manual-panel[open] summary { margin-bottom: .55rem; }
+.manual-panel fieldset { min-width: 0; margin: .7rem 0; padding: .6rem .7rem .8rem; border: 1px solid var(--line); border-radius: 9px; }
+.manual-panel legend { color: var(--strong); font-size: .83rem; font-weight: 750; }
+.manual-panel label input, .manual-panel label textarea { margin-top: .28rem; }
+.empty-state { margin: .6rem 0 0; padding: .8rem; border: 1px dashed #b7cabc; border-radius: 9px; color: var(--muted); }
+.job-results { display: grid; list-style: none; gap: .6rem; margin: .7rem 0 0; padding: 0; }
+.job-card { min-width: 0; padding: .8rem; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+.job-card header { display: flex; justify-content: space-between; align-items: start; gap: .5rem; }
+.job-card header h3 { margin: .14rem 0 .36rem; }
+.job-card header .tag { flex-shrink: 0; white-space: nowrap; }
+.job-card p { margin: .26rem 0; color: var(--muted); font-size: .86rem; }
+.job-card .btn { min-height: 42px; padding-inline: .6rem; font-size: .82rem; }
+@media (max-width: 860px) { .jobs-layout { grid-template-columns: 1fr; } }

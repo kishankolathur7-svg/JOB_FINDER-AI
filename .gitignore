@@ -10,3 +10,4 @@ __pycache__/
 *.docx
 private-resumes/
 models/
+/instance/

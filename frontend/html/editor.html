@@ -1,48 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Resume Editor | Resume Match</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/editor.css">
-    <script src="../js/editor.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f8f5">
+<title>Edit résumé | Job Finder AI</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/editor.css">
+<script src="../js/common.js" defer></script><script src="../js/editor.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Resume Editor</h1>
-        <p>Edit your resume and download it as a Word document.</p>
-        <nav aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="checker.html">Check fit</a>
-            <a href="editor.html" aria-current="page">Edit resume</a>
-            <a href="jobs.html">Find jobs</a>
-        </nav>
-    </header>
-
-    <main class="editor-layout">
-        <section>
-            <h2>Your draft</h2>
-            <label for="draft">Paste and edit your resume</label>
-            <textarea id="draft" rows="14" aria-describedby="rewrite-help"></textarea>
-            <button id="download-resume" type="button">Download resume</button>
-            <p id="export-status" role="status"></p>
-        </section>
-
-        <section class="rewrite-panel" aria-labelledby="rewrite-title">
-            <h2 id="rewrite-title">Rewrite preview</h2>
-            <p id="rewrite-help">
-                Highlight one bullet in your draft, then click Rewrite with AI.
-                Your draft stays unchanged until you apply the suggestion.
-            </p>
-            <button id="rewrite-bullet" type="button">Rewrite with AI</button>
-            <p id="rewrite-status" role="status"></p>
-
-            <label for="rewrite">Suggested wording</label>
-            <textarea id="rewrite" rows="8" readonly
-                      placeholder="Your suggested rewrite will appear here."></textarea>
-            <button id="apply-rewrite" type="button" disabled>Apply suggestion</button>
-        </section>
-    </main>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="site-nav container">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">↗</span><span>Job Finder <b>AI</b></span></a>
+<nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="checker.html">Check fit</a><a href="editor.html" aria-current="page">Edit résumé</a><a href="jobs.html">Find jobs</a></nav>
+<span class="local-label"><i class="dot"></i> Local workspace</span>
+</div></header>
+<main id="main" class="container">
+<section class="page-head"><p class="eyebrow">02 / RÉSUMÉ STUDIO</p><h1>Refine, don’t <em>reinvent.</em></h1><p>Highlight one bullet and let your local AI suggest a clearer version. Nothing changes until you apply it.</p></section>
+<div class="two-columns editor-grid">
+<section class="panel"><div class="panel-kicker">YOUR WORKSPACE</div><h2>Résumé draft</h2>
+<label for="draft">Paste or edit your résumé</label><textarea id="draft" rows="16" placeholder="Paste your résumé text here…"></textarea>
+<div class="actions"><button id="download-resume" class="btn primary" type="button">Download Word file</button><button id="editor-sample" class="btn secondary" type="button">Load example</button></div>
+<p id="export-status" class="status" role="status"></p></section>
+<section class="panel"><div class="panel-kicker">ON-DEVICE AI</div><h2>Rewrite one bullet</h2>
+<ol class="editor-steps"><li>Highlight one bullet in your draft.</li><li>Generate and review a suggestion.</li><li>Apply it only if it preserves the facts.</li></ol>
+<button id="rewrite-bullet" class="btn secondary" type="button">Generate suggestion</button>
+<p id="rewrite-status" class="status" role="status"></p>
+<label for="rewrite">Suggested wording</label><textarea id="rewrite" rows="5" readonly placeholder="An AI suggestion appears here."></textarea>
+<div class="actions"><button id="apply-rewrite" class="btn primary" type="button" disabled>Apply suggestion</button><button id="undo-rewrite" class="btn quiet" type="button" disabled>Undo last rewrite</button></div>
+</section></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>Job Finder AI</span><span>Clearer résumés. Better-informed applications.</span></div></footer>
 </body>
 </html>

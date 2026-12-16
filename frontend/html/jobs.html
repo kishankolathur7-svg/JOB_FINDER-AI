@@ -1,62 +1,45 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Job Finder | Resume Match</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/jobs.css">
-    <script src="../js/jobs.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f8f5">
+<title>Find jobs | Job Finder AI</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/jobs.css">
+<script src="../js/common.js" defer></script><script src="../js/jobs.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Job Finder</h1>
-        <p>Compare pasted job descriptions with the skills in your resume.</p>
-        <nav aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="checker.html">Check fit</a>
-            <a href="editor.html">Edit resume</a>
-            <a href="jobs.html" aria-current="page">Find jobs</a>
-        </nav>
-    </header>
-
-    <main class="jobs-layout">
-        <section aria-labelledby="job-input-heading">
-            <h2 id="job-input-heading">Compare your options</h2>
-            <form id="jobs-form">
-                <label for="jobs-resume">Resume text</label>
-                <textarea id="jobs-resume" rows="6" required
-                          placeholder="Paste your resume or a list of skills"></textarea>
-
-                <h3>Job listings</h3>
-                <div id="job-listings">
-                    <fieldset class="job-input">
-                        <legend>Job 1</legend>
-                        <label>
-                            Job title
-                            <input data-job-title type="text" required
-                                   placeholder="Backend Intern">
-                        </label>
-                        <label>
-                            Job description
-                            <textarea data-job-description rows="4" required
-                                      placeholder="Required skills: Python, SQL, Flask"></textarea>
-                        </label>
-                    </fieldset>
-                </div>
-
-                <button id="add-job" type="button" disabled>Add another job</button>
-                <button id="rank-jobs" type="submit" disabled>Rank jobs</button>
-                <p id="jobs-status" role="status"></p>
-            </form>
-        </section>
-
-        <section class="job-results" aria-labelledby="job-results-heading">
-            <h2 id="job-results-heading">Job matches</h2>
-            <p>Scores compare recognized skills only. They do not measure every requirement.</p>
-            <p id="jobs-empty">No jobs ranked yet.</p>
-            <ol id="jobs-results" aria-label="Ranked jobs"></ol>
-        </section>
-    </main>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="site-nav container">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">↗</span><span>Job Finder <b>AI</b></span></a>
+<nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="checker.html">Check fit</a><a href="editor.html">Edit résumé</a><a href="jobs.html" aria-current="page">Find jobs</a></nav>
+<span class="local-label"><i class="dot"></i> Local workspace</span>
+</div></header>
+<main id="main" class="container">
+<section class="page-head"><p class="eyebrow">03 / JOB DISCOVERY</p><h1>Find work that <em>fits.</em></h1><p>Explore live remote roles or rank descriptions you already have.</p></section>
+<div class="jobs-layout">
+<div>
+<section class="panel"><div class="panel-kicker">OPTIONAL FOR LIVE SEARCH</div><h2>Your résumé</h2>
+<label for="jobs-resume">Paste your résumé to rank listings by skills</label><textarea id="jobs-resume" rows="6" placeholder="Paste your résumé text…"></textarea>
+<p class="muted small">The app scores your résumé locally. Your résumé isn’t sent to the listing provider.</p></section>
+<section class="panel source-panel"><div class="panel-kicker">LIVE DISCOVERY <i class="dot"></i></div><h2>Search remote jobs</h2>
+<form id="search-form">
+<div class="form-grid"><div><label for="role">Target role</label><input id="role" type="text" maxlength="100" placeholder="e.g. Backend developer"></div>
+<div><label for="location">Eligible location</label><input id="location" type="text" maxlength="100" placeholder="e.g. India"></div>
+<div><label for="interests">Skills or interests</label><input id="interests" type="text" maxlength="200" placeholder="e.g. Python, SQL"></div>
+<div><label for="employment-type">Employment type</label><select id="employment-type"><option value="">Any type</option><option value="internship">Internship</option><option value="full-time">Full-time</option><option value="part-time">Part-time</option><option value="contract">Contract</option></select></div></div>
+<div class="actions"><button id="search-jobs" class="btn primary" type="submit">Search remote jobs</button></div></form>
+<p class="muted small">Listings from <a href="https://jobicy.com/" target="_blank" rel="noopener noreferrer">Jobicy</a>. Verify location eligibility and the listing status before applying.</p></section>
+<details class="panel manual-panel"><summary>Rank job descriptions you paste</summary>
+<form id="jobs-form">
+<p class="muted">Paste your résumé above and add one or more listings to compare.</p>
+<div id="job-listings"><fieldset><legend>Job 1</legend><label>Job title <input data-job-title type="text" maxlength="180" placeholder="e.g. Data Analyst Intern"></label><label>Job description <textarea data-job-description rows="5" placeholder="Paste a job description…"></textarea></label></fieldset></div>
+<div class="actions"><button id="add-job" class="btn secondary" type="button">Add another job</button><button id="rank-jobs" class="btn primary" type="submit">Rank pasted jobs</button></div></form></details>
+</div>
+<section class="panel jobs-results-panel"><div class="panel-kicker">YOUR RESULTS</div><h2 id="results-heading">Job results</h2><p id="jobs-status" class="status" role="status"></p>
+<p id="jobs-empty" class="empty-state">Search remote jobs or rank your own listings to see results here.</p><ul id="jobs-results" class="job-results" aria-labelledby="results-heading"></ul></section>
+</div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>Job Finder AI</span><span>Clearer résumés. Better-informed applications.</span></div></footer>
 </body>
 </html>

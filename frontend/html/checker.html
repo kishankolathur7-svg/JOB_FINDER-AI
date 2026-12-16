@@ -1,48 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Resume Checker | Resume Match</title>
-    <link rel="stylesheet" href="../css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f8f5">
+<title>Check fit | Job Finder AI</title>
+<link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/checker.css">
-    <script src="checker.js" defer></script>
+<script src="../js/common.js" defer></script><script src="../js/checker.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Resume Checker</h1>
-        <p>Compare your resume with one job description at a time.</p>
-        <nav aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="checker.html" aria-current="page">Check fit</a>
-            <a href="editor.html">Edit resume</a>
-            <a href="jobs.html">Find jobs</a>
-        </nav>
-    </header>
-
-    <main class="checker-layout">
-        <section>
-            <h2>Your resume</h2>
-            <label for="resume-file">Upload comes later. Paste text for this step.</label>
-            <input id="resume-file" type="file" accept=".pdf,.docx,.txt" disabled>
-
-            <label for="resume-text">Paste your resume text</label>
-            <textarea id="resume-text" rows="8"></textarea>
-        </section>
-
-        <section>
-            <h2>Target job</h2>
-            <label for="job-description">Paste the job description</label>
-            <textarea id="job-description" rows="8"></textarea>
-            <button id="check-match" type="button">Check match</button>
-        </section>
-
-        <section class="match-result" aria-live="polite">
-            <h2>Match score and tips</h2>
-            <p>This score measures overlap with our skill list, not an employer’s ATS score.</p>
-            <p id="match-score">No score yet.</p>
-            <p id="match-tips">Improvement tips will appear here.</p>
-        </section>
-    </main>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="site-nav container">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">↗</span><span>Job Finder <b>AI</b></span></a>
+<nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="checker.html" aria-current="page">Check fit</a><a href="editor.html">Edit résumé</a><a href="jobs.html">Find jobs</a></nav>
+<span class="local-label"><i class="dot"></i> Local workspace</span>
+</div></header>
+<main id="main" class="container">
+<section class="page-head"><p class="eyebrow">01 / RÉSUMÉ CHECKER</p><h1>Know how you <em>match.</em></h1><p>Compare one résumé with one job description. See what matches and what you can improve.</p></section>
+<div class="two-columns checker-inputs">
+<section class="panel"><div class="panel-kicker">YOUR INPUT</div><h2>Résumé</h2>
+<label class="file-field" for="resume-file">Upload résumé <small>PDF, DOC, DOCX, TXT or CSV · Up to 5 MB</small></label><input id="resume-file" type="file" accept=".pdf,.doc,.docx,.txt,.csv" aria-describedby="upload-status">
+<p id="upload-status" class="status" role="status"></p>
+<label for="resume-text">Or paste résumé text</label><textarea id="resume-text" rows="10" placeholder="Paste your experience, projects, and skills…"></textarea></section>
+<section class="panel"><div class="panel-kicker">YOUR TARGET</div><h2>Job description</h2>
+<label for="job-description">Paste the role description</label><textarea id="job-description" rows="13" placeholder="Paste responsibilities and required skills…"></textarea>
+<div class="actions"><button class="btn primary" type="button" id="check-match">Analyse match</button><button class="btn secondary" type="button" id="load-sample">Load example</button></div>
+</section></div>
+<section class="panel result-panel" aria-labelledby="results-title">
+<div class="panel-kicker">YOUR RESULTS</div><h2 id="results-title">Match report</h2>
+<p class="muted">This is an estimate of skill overlap, not an employer’s ATS score or a hiring prediction.</p>
+<div class="score-row"><strong id="match-score" role="status">No score yet</strong><progress id="match-meter" max="100" value="0" aria-label="Skill match percentage" hidden></progress></div>
+<p id="match-tips" class="status" role="status">Add a résumé and target role to get started.</p>
+<div id="match-details" hidden>
+<div class="two-columns result-grid"><div><h3>Matched skills</h3><div id="matched-skills" class="chips"></div></div><div><h3>Skills not found</h3><div id="missing-skills" class="chips"></div></div></div>
+<section id="evidence-section" hidden><h3>Evidence from your résumé</h3><ul id="match-evidence" class="evidence"></ul></section>
+<h3>What to do next</h3><ul id="action-tips" class="tip-list"></ul>
+<section class="ai-panel" aria-labelledby="ai-title">
+<h3 id="ai-title">Local AI suggestions</h3>
+<p class="muted small">Get a second opinion on what to improve. Review suggestions and only use details that are true.</p>
+<button class="btn secondary" type="button" id="get-ai-suggestions" disabled>Get AI suggestions</button>
+<p id="ai-status" class="status" role="status"></p>
+<div id="ai-output" class="ai-output" hidden></div>
+</section>
+<div class="actions"><button class="btn secondary" type="button" id="edit-handoff">Open résumé in editor</button><button class="btn quiet" type="button" id="jobs-handoff">Explore jobs with this résumé</button></div>
+</div></section></main>
+<footer class="site-footer"><div class="container footer-inner"><span>Job Finder AI</span><span>Clearer résumés. Better-informed applications.</span></div></footer>
 </body>
 </html>

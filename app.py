@@ -1,4 +1,3 @@
-import re
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
@@ -7,32 +6,24 @@ from docx import Document
 from flask import Flask, jsonify, redirect, request, send_file, url_for
 from pypdf import PdfReader
 
+from job_feed import FeedUnavailable, TYPES, search
+from job_matcher import rank_jobs
+from resume_insights import evidence_for, find_skills, improvement_tips
 from resume_export import build_resume_docx
+from resume_formats import MAX_CHARACTERS, csv_resume, legacy_word_resume
 from rewrite_api import rewrite_api
 
 app = Flask(__name__, static_folder="frontend", static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 app.register_blueprint(rewrite_api)
 
-SKILLS = [
-    "Python", "SQL", "Excel", "Power BI", "Flask",
-    "HTML", "CSS", "JavaScript", "Java", "Git",
-]
-
-
-def find_skills(text):
-    found = []
-
-    for skill in SKILLS:
-        pattern = rf"\b{re.escape(skill)}\b"
-
-        if re.search(pattern, text, flags=re.IGNORECASE):
-            found.append(skill)
-
-    return found
 
 
 def extract_resume_text(extension, content):
+    if extension == ".csv":
+        return csv_resume(content)
+    if extension == ".doc":
+        return legacy_word_resume(content)
     if extension == ".txt":
         return content.decode("utf-8-sig")
 
@@ -60,6 +51,15 @@ def extract_resume_text(extension, content):
     return "\n".join(lines)
 
 
+@app.after_request
+def privacy_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    if request.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 @app.get("/")
 def home():
     return redirect(url_for("static", filename="html/index.html"))
@@ -79,13 +79,13 @@ def upload_resume():
 
     extension = Path(uploaded.filename).suffix.lower()
 
-    if extension not in {".pdf", ".docx", ".txt"}:
-        return jsonify(error="Choose a PDF, DOCX, or TXT file."), 400
+    if extension not in {".csv", ".doc", ".docx", ".pdf", ".txt"}:
+        return jsonify(error="Choose a CSV, DOC, DOCX, PDF, or TXT file."), 400
 
     try:
         text = extract_resume_text(extension, uploaded.read()).strip()
     except UnicodeDecodeError:
-        return jsonify(error="Save the TXT file with UTF-8 encoding and try again."), 400
+        return jsonify(error="Save the text or CSV file with UTF-8 encoding and try again."), 400
     except ValueError as error:
         return jsonify(error=str(error)), 400
     except Exception:
@@ -93,6 +93,9 @@ def upload_resume():
 
     if not text:
         return jsonify(error="No text found. If this is a scanned PDF, paste the text instead."), 400
+
+    if len(text) > MAX_CHARACTERS:
+        return jsonify(error="The extracted résumé is too long."), 400
 
     return jsonify(text=text)
 
@@ -123,7 +126,10 @@ def check_match():
     missing = [skill for skill in job_skills if skill not in resume_skills]
     score = round(len(matched) / len(job_skills) * 100)
 
-    return jsonify(score=score, matched=matched, missing=missing)
+    return jsonify(
+        score=score, matched=matched, missing=missing,
+        tips=improvement_tips(matched, missing), evidence=evidence_for(resume, matched),
+    )
 
 
 @app.post("/api/export-resume")
@@ -147,7 +153,6 @@ def export_resume():
 
 @app.post("/api/rank-jobs")
 def rank_jobs_route():
-    from job_matcher import rank_jobs
 
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
@@ -173,6 +178,28 @@ def rank_jobs_route():
         clean_jobs.append({"title": title.strip(), "description": description.strip()})
 
     return jsonify(results=rank_jobs(resume.strip(), clean_jobs, find_skills))
+
+
+@app.post("/api/search-jobs")
+def search_jobs_route():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(error="Send your search preferences as JSON."), 400
+    fields = {"resume": 100_000, "role": 120, "location": 120, "interests": 240, "employment_type": 30}
+    terms = {}
+    for field, limit in fields.items():
+        value = data.get(field, "")
+        if not isinstance(value, str) or len(value) > limit:
+            return jsonify(error=f"{field.replace('_', ' ').capitalize()} must be text of at most {limit} characters."), 400
+        terms[field] = value.strip()
+    if not any(terms.values()):
+        return jsonify(error="Enter a role, location, interest, employment type, or résumé first."), 400
+    if terms["employment_type"] and terms["employment_type"] not in TYPES:
+        return jsonify(error="Choose a supported employment type."), 400
+    try:
+        return jsonify(search(**terms, find_skills=find_skills, rank_jobs=rank_jobs))
+    except FeedUnavailable as exc:
+        return jsonify(error=str(exc)), 503
 
 
 if __name__ == "__main__":
